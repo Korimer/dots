@@ -76,9 +76,14 @@ circle_layout              = ["tile", "scroller"]
 # Move focus between tags
 "SUPER                     + SHIFT         + Up"         =  "viewtoleft,0"
 "SUPER                     + SHIFT         + Down"       =  "viewtoright,0"
+"SUPER                     + SHIFT       + K"            =  "viewtoleft,0"
+"SUPER                     + SHIFT       + J"            =  "viewtoright,0"
+
 # Move window between tags
-"SUPER                     + CTRL          + SHIFT       + Left"    =  "tagtoleft,0"
-"SUPER                     + CTRL          + SHIFT       + Right"   =  "tagtoright,0"
+"SUPER                     + CTRL          + SHIFT       + Up"   = "tagtoleft,0"
+"SUPER                     + CTRL          + SHIFT       + Down" = "tagtoright,0"
+"SUPER                     + CTRL          + SHIFT       + K"    = "tagtoleft,0"
+"SUPER                     + CTRL          + SHIFT       + J"    = "tagtoright,0"
 
 # Swap focus between monitors
 "ALT                       + SHIFT         + H"          =  "focusmon,left"
