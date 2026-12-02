@@ -13,6 +13,7 @@
       gstat
     ];
     settings = {
+      show_banner = "short";
       completions = {
         algorithm = "fuzzy";
         sort = "smart"; # sorts by match score when using fuzzy matching
