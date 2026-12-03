@@ -19,6 +19,7 @@ in
   };
 
   programs.home-manager.enable = true;
+  xdg.mime.enable = true;
   xdg.mimeApps.enable = true;
-  #xdg.portal.enable = true;
+  xdg.portal.enable = true;
 }
