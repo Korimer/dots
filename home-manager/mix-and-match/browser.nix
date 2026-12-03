@@ -31,13 +31,13 @@ in
         Cryptomining = true;
         Fingerprinting = true;
       };
-      ExtensionSettings = {
-        "firefox@tampermonkey.net" = mkExtension "tampermonkey";
-        "uBlock0@raymondhill.net" = mkExtension "ublock-origin";
+      ExtensionSettings = builtins.mapAttrs (n: v: mkExtension v) {
+        "firefox@tampermonkey.net" = "tampermonkey";
+        "uBlock0@raymondhill.net" = "ublock-origin";
         # Vimium
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = mkExtension "vimium-ff";
+        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
         # Bitwarden
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = mkExtension "bitwarden-password-manager";
+        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = "bitwarden-password-manager";
       };
     };
   };

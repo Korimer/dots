@@ -2,7 +2,7 @@
 {
   home.sessionVariables = {
     GDK_DEBUG = "portals";
-    GTK_USE_PORTAL = 0;
+    GTK_USE_PORTAL = 1;
   };
 
   xdg = {

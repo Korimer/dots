@@ -12,16 +12,6 @@ in
     config.common."org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
     };
 
-
-    configFile."xdg-desktop-portal-termfilechooser/config".text = lib.generators.toINI {} {
-      filechooser = {
-        cmd = "${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh";
-        default_dir = "$HOME";
-        # I dont think this is necessary either
-        env = ''TERMCMD=${term} --title="filePicker" -e ${yazi}'';
-      };
-    };
-
     mimeApps.defaultApplications = {
       "inode/directory" = ["yazi.desktop"];
       "application/zip" = ["yazi-archive.desktop"];

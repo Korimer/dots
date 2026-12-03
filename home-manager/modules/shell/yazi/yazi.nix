@@ -1,14 +1,16 @@
-{ pkgs, ... }:
+{ pkgs, lib, config, ... }:
 let
+  term = lib.getExe config.mnm.packages.terminal;
   mkYaziPlugin = builtins.mapAttrs
-    (name: enable: {
+    (name: value: {
       package = pkgs.yaziPlugins.${name};
-      enable = enable;
+      setup = value;
      })
     ;
 in
 {
   programs.yazi = {
+    enable = true;
     settings = {
       opener = {
         extract = [{
@@ -21,12 +23,12 @@ in
           desc = "Open with xdg-open";
         }];
         nvim-open = [{
-          run = "kitty -e nvim %s";
+          run = "${term} -e nvim %s";
           orphan = true;
           desc = "Open with nvim";
         }];
-        portal-open = [{
-          run = ''kitty %s'';
+        portal-open = [{ # placeholder because apparently app pickers are too magic for suckless peeps
+          run = ''${term} %s'';
           orphan = true;
           desc = "Open with gtk app picker";
         }];
