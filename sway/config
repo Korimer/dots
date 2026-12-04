@@ -1,0 +1,139 @@
+set $mod Mod4
+set $alt Mod1
+
+default_orientation horizontal
+focus_wrapping no
+workspace_layout default
+
+primary_selection disabled
+floating_modifier $mod normal
+
+input type:keyboard {
+    xkb_layout us
+    xkb_numlock disabled
+}
+
+input type:touchpad {
+    natural_scroll enabled
+}
+
+bar {
+    status_command papersway --i3status
+}
+
+exec ~/.config/sway/autostart.sh
+
+bindsym $mod+q exec hm-exec-terminal
+bindsym $mod+e exec hm-exec-editor
+bindsym $mod+b exec hm-exec-browser
+bindsym $mod+r exec hm-exec-launcher
+bindsym $mod+s exec hm-exec-globalscreenshot
+bindsym $mod+$alt+l exec hm-exec-lock-session
+bindsym $mod+Ctrl+Shift+s exec hm-exec-fullscreenshot
+bindsym $mod+Shift+s exec hm-exec-localscreenshot
+
+bindsym $mod+c kill
+bindsym $mod+Shift+r reload
+bindsym $mod+Ctrl+Shift+Delete exit
+
+bindsym $alt+comma exec papersway-msg cols decr
+bindsym $alt+period exec papersway-msg cols incr
+
+bindsym $mod+h exec papersway-msg focus left
+bindsym $mod+Left exec papersway-msg focus left
+bindsym $mod+j focus down
+bindsym $mod+Down focus down
+bindsym $mod+k focus up
+bindsym $mod+Up focus up
+bindsym $mod+l exec papersway-msg focus right
+bindsym $mod+Right exec papersway-msg focus right
+
+bindsym $mod+Ctrl+h exec papersway-msg move left
+bindsym $mod+Ctrl+Left exec papersway-msg move left
+bindsym $mod+Ctrl+j move down
+bindsym $mod+Ctrl+Down move down
+bindsym $mod+Ctrl+k move up
+bindsym $mod+Ctrl+Up move up
+bindsym $mod+Ctrl+l exec papersway-msg move right
+bindsym $mod+Ctrl+Right exec papersway-msg move right
+
+bindsym $mod+Shift+k exec papersway-msg workspace prev_on_output
+bindsym $mod+Shift+Up exec papersway-msg workspace prev_on_output
+bindsym $mod+Shift+j exec papersway-msg workspace next_on_output
+bindsym $mod+Shift+Down exec papersway-msg workspace next_on_output
+
+bindsym $mod+Ctrl+Shift+k exec papersway-msg move-to-workspace prev_on_output
+bindsym $mod+Ctrl+Shift+Up exec papersway-msg move-to-workspace prev_on_output
+bindsym $mod+Ctrl+Shift+j exec papersway-msg move-to-workspace next_on_output
+bindsym $mod+Ctrl+Shift+Down exec papersway-msg move-to-workspace next_on_output
+
+bindsym $alt+Shift+h focus output left
+bindsym $alt+Shift+Left focus output left
+bindsym $alt+Shift+j focus output down
+bindsym $alt+Shift+Down focus output down
+bindsym $alt+Shift+k focus output up
+bindsym $alt+Shift+Up focus output up
+bindsym $alt+Shift+l focus output right
+bindsym $alt+Shift+Right focus output right
+
+bindsym $alt+Ctrl+Shift+h exec papersway-msg move-to-output left
+bindsym $alt+Ctrl+Shift+Left exec papersway-msg move-to-output left
+bindsym $alt+Ctrl+Shift+j exec papersway-msg move-to-output down
+bindsym $alt+Ctrl+Shift+Down exec papersway-msg move-to-output down
+bindsym $alt+Ctrl+Shift+k exec papersway-msg move-to-output up
+bindsym $alt+Ctrl+Shift+Up exec papersway-msg move-to-output up
+bindsym $alt+Ctrl+Shift+l exec papersway-msg move-to-output right
+bindsym $alt+Ctrl+Shift+Right exec papersway-msg move-to-output right
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Ctrl+1 move container to workspace number 1
+bindsym $mod+Ctrl+2 move container to workspace number 2
+bindsym $mod+Ctrl+3 move container to workspace number 3
+bindsym $mod+Ctrl+4 move container to workspace number 4
+bindsym $mod+Ctrl+5 move container to workspace number 5
+bindsym $mod+Ctrl+6 move container to workspace number 6
+bindsym $mod+Ctrl+7 move container to workspace number 7
+bindsym $mod+Ctrl+8 move container to workspace number 8
+bindsym $mod+Ctrl+9 move container to workspace number 9
+
+bindsym $mod+Tab exec papersway-msg workspace back_and_forth
+bindsym $mod+g sticky toggle
+bindsym $alt+backslash floating toggle
+bindsym $mod+a exec papersway-msg width toggle
+bindsym $mod+f fullscreen toggle
+bindsym $alt+e exec papersway-msg width toggle
+bindsym $alt+s move scratchpad
+bindsym $alt+z scratchpad show
+
+bindsym $alt+$mod+Ctrl+Left exec papersway-msg absorb-expel left
+bindsym $alt+$mod+Ctrl+Right exec papersway-msg absorb-expel right
+bindsym $alt+$mod+Ctrl+Up move up
+bindsym $alt+$mod+Ctrl+Down move down
+
+bindsym --whole-window $mod+button4 exec papersway-msg workspace prev_on_output
+bindsym --whole-window $mod+button5 exec papersway-msg workspace next_on_output
+
+bindgesture swipe:3:left exec papersway-msg focus left
+bindgesture swipe:3:right exec papersway-msg focus right
+bindgesture swipe:3:up focus up
+bindgesture swipe:3:down focus down
+bindgesture swipe:4:left exec papersway-msg workspace next_on_output
+bindgesture swipe:4:right exec papersway-msg workspace prev_on_output
+
+# Brightness
+bindsym XF86MonBrightnessDown exec 'brightnessctl set -10%'
+bindsym XF86MonBrightnessUp exec 'brightnessctl set +10%'
+
+# Volume
+bindsym XF86AudioRaiseVolume exec 'pactl set-sink-volume @DEFAULT_SINK@ +1%'
+bindsym XF86AudioLowerVolume exec 'pactl set-sink-volume @DEFAULT_SINK@ -1%'
+bindsym XF86AudioMute exec 'pactl set-sink-mute @DEFAULT_SINK@ toggle'

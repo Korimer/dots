@@ -12,6 +12,8 @@ include "plugins/animations.kdl"
 
 include optional=true "~/.local/lib/niri/hm-conf.kdl"
 
+include "tmp-monitors.kdl"
+
 input {
     focus-follows-mouse max-scroll-amount="95%"
     keyboard {
