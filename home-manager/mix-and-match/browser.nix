@@ -22,6 +22,7 @@ in
         "natsumi.global.highlight-accent-color" = false;
         #"zen.widget.linux.transparency" = false;
         "zen.view.sidebar-expanded" = false;
+        "nebula-tab-switch-animation" = 0;
       };
       sine.enable = true;
       sine.mods = [
