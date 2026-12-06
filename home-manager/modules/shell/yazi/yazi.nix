@@ -9,6 +9,9 @@ let
     ;
 in
 {
+  home.packages = with pkgs; [
+    udisks # for mount.yazi
+  ];
   programs.yazi = {
     enable = true;
     settings = {
