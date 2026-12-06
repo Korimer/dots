@@ -26,7 +26,6 @@ in
       };
       sine.enable = true;
       sine.mods = [
-        "Nebula"
       ];
     };
 

@@ -20,6 +20,8 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    self = {};
   };
 
   outputs =
@@ -52,6 +54,7 @@
             in
           {
             inherit inputs;
+            self = inputs.self;
             userConfig = {
               inherit system;
               inherit username;

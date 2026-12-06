@@ -51,23 +51,23 @@ in
     };
 
     plugins = mkYaziPlugin {
-      git = true;
-      mediainfo = true;
-      zoom = false;
-      smart-enter = false;
-      smart-paste = false;
+      git          = true;
+      mediainfo    = true;
+      zoom         = false;
+      smart-enter  = false;
+      smart-paste  = false;
       smart-filter = false;
       jump-to-char = false;
-      ouch = false;
-      convert = false;
-      mount = false;
-      sudo = false;
+      ouch         = false;
+      convert      = false;
+      mount        = false;
+      sudo         = false;
       wl-clipboard = false;
-      split-tabs = false;
-      allmytoes = true;
-      office = false;
-      bypass = false;
-      compress = false;
+      split-tabs   = false;
+      allmytoes    = true;
+      office       = false;
+      bypass       = false;
+      compress     = false;
     };
   };
 }
