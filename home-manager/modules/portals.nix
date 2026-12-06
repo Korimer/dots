@@ -1,8 +1,8 @@
 { pkgs, lib, ... }:
 {
   home.sessionVariables = {
-    GDK_DEBUG = "portals";
-    GTK_USE_PORTAL = 1;
+    #GDK_DEBUG = "portals";
+    #GTK_USE_PORTAL = 1;
   };
 
   xdg = {
@@ -11,9 +11,8 @@
       enable = true;
       extraPortals = with pkgs; [
         xdg-desktop-portal-wlr
-        xdg-desktop-portal-luminous
       ];
-      config.common.default = [ "luminous" "wlr" "gtk" ];
+      config.common.default = [ "wlr" "gtk" ];
     };
     configFile."xdg-desktop-portal-wlr/config".text = lib.generators.toINI {} {
       screencast = {

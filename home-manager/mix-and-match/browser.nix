@@ -14,6 +14,21 @@ in
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
+
+    profiles.default = {
+      settings = {
+        # Nebula needs this for its transparency effects
+        "browser.tabs.allow_transparent_browser" = true;
+        "natsumi.global.highlight-accent-color" = false;
+        #"zen.widget.linux.transparency" = false;
+        "zen.view.sidebar-expanded" = false;
+      };
+      sine.enable = true;
+      sine.mods = [
+        "Nebula"
+      ];
+    };
+
     policies = {
       AutofillAddressEnabled = true;
       AutofillCreditCardEnabled = false;
