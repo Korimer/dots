@@ -6,12 +6,14 @@
   };
 
   xdg = {
+    enable = true;
     portal = {
       enable = true;
       extraPortals = with pkgs; [
         xdg-desktop-portal-wlr
+        xdg-desktop-portal-luminous
       ];
-      config.common.default = "*";
+      config.common.default = [ "luminous" "wlr" "gtk" ];
     };
     configFile."xdg-desktop-portal-wlr/config".text = lib.generators.toINI {} {
       screencast = {

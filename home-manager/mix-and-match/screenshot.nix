@@ -1,7 +1,41 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
+let
+  screenshotDir = "${config.home.homeDirectory}/Pictures/Screenshots";
+
+  mkShot = name: capture: lib.getExe (pkgs.writeShellApplication {
+    name = "screenshot-${name}";
+    runtimeInputs = with pkgs; [ grim slurp wl-clipboard libnotify coreutils ];
+    text = ''
+      dir=${lib.escapeShellArg screenshotDir}
+      mkdir -p "$dir"
+      file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+
+      ${capture}
+
+      wl-copy < "$file"
+      notify-send -i "$file" "Screenshot saved" "$file"
+    '';
+  });
+in
 {
-  services.flameshot.enable = true;
-  mnm.definitions.localscreenshot = "${lib.getExe pkgs.flameshot} gui";
-  mnm.definitions.globalscreenshot = "${lib.getExe pkgs.flameshot} screen";
-  mnm.definitions.fullscreenshot = "${lib.getExe pkgs.flameshot} full";
+  home.packages = with pkgs; [ grim slurp wl-clipboard ];
+
+  systemd.user.tmpfiles.rules = [
+    "d ${screenshotDir} 0700 - - m:7d"
+  ];
+
+  mnm.definitions.localscreenshot = mkShot "region" ''
+    region=$(slurp)
+    grim -g "$region" "$file"
+  '';
+
+  mnm.definitions.globalscreenshot = mkShot "screen" ''
+    output=$(slurp -o -f '%o')
+    grim -o "$output" "$file"
+  '';
+
+  mnm.definitions.fullscreenshot = mkShot "full" ''
+    grim "$file"
+  '';
+
 }
