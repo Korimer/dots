@@ -180,6 +180,11 @@ layer_name                 =  "rofi"
 animation_type_close       =  "zoom"
 layer_name                 =  "rofi"
 
+[[rule.layer_rule]]
+layer_name = "selection"
+no_blur = true
+no_shadow = true
+
 [[rule.window_rule]]
 app_id            = "^(mpv|vlc)$"
 unfocused_opacity = 1.0
@@ -196,6 +201,7 @@ width = 1000
 height = 650
 offset_x = 0
 offset_y = 0
+
 
 [global]
 # dim unfocused
