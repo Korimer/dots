@@ -190,7 +190,7 @@ focused_opacity   = 0.95
 unfocused_opacity = 0.75
 
 [[rule.window_rule]]
-title = "^filePicker$"
+title = "^(filePicker|termfilechooser)$"
 is_floating = 1
 width = 1000
 height = 650
