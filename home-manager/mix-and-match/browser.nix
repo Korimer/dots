@@ -24,6 +24,7 @@ in
         "zen.view.sidebar-expanded" = false;
 
         "middlemouse.paste" = false;
+        "general.autoScroll" = true;
         "browser.tabs.searchclipboardfor.middleclick" = false;
       };
       sine.enable = true;

@@ -4,7 +4,7 @@ let
 
   mkShot = name: capture: lib.getExe (pkgs.writeShellApplication {
     name = "screenshot-${name}";
-    runtimeInputs = with pkgs; [ grim slurp wl-clipboard libnotify coreutils ];
+    runtimeInputs = with pkgs; [ grim slurp wl-clipboard libnotify coreutils still ];
     text = ''
       dir=${lib.escapeShellArg screenshotDir}
       mkdir -p "$dir"
@@ -25,12 +25,12 @@ in
   ];
 
   mnm.definitions.localscreenshot = mkShot "region" ''
-    region=$(slurp)
+    region=$(still -c slurp)
     grim -g "$region" "$file"
   '';
 
   mnm.definitions.globalscreenshot = mkShot "screen" ''
-    output=$(slurp -o -f '%o')
+    output=$(still -c "slurp -o -f '%o'")
     grim -o "$output" "$file"
   '';
 
