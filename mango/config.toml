@@ -40,6 +40,7 @@ circle_layout              = ["tile", "scroller"]
 "SUPER                     + b"            =  "spawn,hm-exec-browser"
 "SUPER                     + r"            =  "spawn,hm-exec-launcher"
 "SUPER                     + s"            =  "spawn,hm-exec-globalscreenshot"
+"SUPER                     + w"            =  "spawn,hm-exec-file-explorer"
 "SUPER                     + ALT           + l"          =  "spawn,hm-exec-lock-session"
 "SUPER                     + CTRL          + SHIFT       + s"       =  "spawn,hm-exec-fullscreenshot"
 "SUPER                     + SHIFT         + s"          =  "spawn,hm-exec-localscreenshot"
@@ -178,3 +179,66 @@ layer_name                 =  "rofi"
 [[rule.layer_rule]]
 animation_type_close       =  "zoom"
 layer_name                 =  "rofi"
+
+[[rule.window_rule]]
+app_id            = "^(mpv|vlc)$"
+unfocused_opacity = 1.0
+
+[[rule.window_rule]]
+app_id            = "^(foot|kitty|Alacritty)$"
+focused_opacity   = 0.95
+unfocused_opacity = 0.75
+
+[[rule.window_rule]]
+title = "^filePicker$"
+is_floating = 1
+width = 1000
+height = 650
+offset_x = 0
+offset_y = 0
+
+[global]
+# dim unfocused
+focused_opacity            = 1.0
+unfocused_opacity          = 0.85
+dim_enable                 = true
+dim_focused_color          = 0x00000000
+dim_unfocused_color        = 0x0000004d   # RRGGBBAA, default is 0x00000055
+
+# borders
+border_px                  = 3
+border_color               = 0x444444ff
+focus_color                = 0x7aa2f7ff
+urgent_color               = 0xf7768eff
+scratchpad_color           = 0xbb9af7ff
+global_color               = 0xe0af68ff
+maximized_screen_color     = 0x9ece6aff
+overlay_color              = 0x7dcfffff
+border_radius              = 8
+no_radius_when_single      = true
+
+gap_inner_horizontal       = 6
+gap_inner_vertical         = 6
+gap_outer_horizontal       = 10
+gap_outer_vertical         = 10
+
+blur                       = true
+blur_layer                 = true
+blur_optimized             = true
+blur_params_num_passes     = 2
+blur_params_radius         = 5
+
+shadows                    = true
+layer_shadows              = false
+shadow_only_floating       = true
+shadows_size               = 10
+shadows_blur               = 15
+shadows_color              = 0x00000099
+
+animations                 = true
+animation_type_open        = "zoom"
+animation_type_close       = "zoom"
+animation_fade_in          = true
+animation_fade_out         = true
+animation_duration_open    = 300
+animation_duration_close   = 300

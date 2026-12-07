@@ -2,8 +2,11 @@
 let
   term = lib.getExe config.mnm.packages.terminal;
   yazi = lib.getExe config.programs.yazi.package;
+  yaziCmd = ''${term} --title="filePicker" -e ${yazi} %u'';
 in
 {
+  mnm.definitions.file-explorer = pkgs.writeShellScriptBin "yazi-term" yaziCmd;
+
   xdg = {
     portal = {
       extraPortals = with pkgs; [
@@ -20,7 +23,7 @@ in
     desktopEntries = {
       yazi = {
         name = "Yazi";
-        exec = ''${term} --title="filePicker" -e ${yazi} %u'';
+        exec = yaziCmd;
         terminal = false;
         mimeType = [ "inode/directory" ];
       };
