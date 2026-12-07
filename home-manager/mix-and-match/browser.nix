@@ -19,10 +19,9 @@ in
       settings = {
         # Nebula needs this for its transparency effects
         "browser.tabs.allow_transparent_browser" = true;
-        "natsumi.global.highlight-accent-color" = false;
-        #"zen.widget.linux.transparency" = false;
+        "zen.widget.linux.transparency" = true;
+
         "zen.view.sidebar-expanded" = false;
-        "nebula-tab-switch-animation" = 0;
       };
       sine.enable = true;
       sine.mods = [
