@@ -22,6 +22,9 @@ in
         "zen.widget.linux.transparency" = true;
 
         "zen.view.sidebar-expanded" = false;
+
+        "middlemouse.paste" = false;
+        "browser.tabs.searchclipboardfor.middleclick" = false;
       };
       sine.enable = true;
       sine.mods = [
