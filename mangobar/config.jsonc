@@ -1,0 +1,25 @@
+{
+  "modules-left": [
+    "custom/power",
+    "brightness",
+    "pulseaudio",
+    "tray",
+  ],
+  "modules-center": [
+    "workspaces",
+    "window",
+  ],
+  "modules-right": [
+    "hideclients",
+    "clock",
+    "network",
+    "memory",
+    "cpu",
+    "battery",
+  ],
+
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "wleave",
+  },
+}
