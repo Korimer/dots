@@ -36,8 +36,10 @@ circle_layout              = ["tile", "scroller"]
 
 [bind.default]
 "SUPER                     + q"            =  "spawn,hm-exec-terminal"
+"SUPER                     + SHIFT         + q"          =  "spawn,hm-exec-quickterminal"
 "SUPER                     + e"            =  "spawn,hm-exec-editor"
 "SUPER                     + b"            =  "spawn,hm-exec-browser"
+"SUPER                     + SHIFT         + b"          =  "spawn,hm-exec-googlesearch"
 "SUPER                     + r"            =  "spawn,hm-exec-launcher"
 "SUPER                     + s"            =  "spawn,hm-exec-globalscreenshot"
 "SUPER                     + w"            =  "spawn,hm-exec-file-explorer"

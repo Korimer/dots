@@ -1,6 +1,7 @@
 { inputs, config, lib, pkgs, ... }:
 let
   zen = inputs.zen-browser;
+  browser = lib.getExe config.programs.zen-browser.package;
 
   mkExtension = ex: {
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${ex}/latest.xpi";
@@ -60,5 +61,10 @@ in
     };
   };
 
-  mnm.definitions.browser = lib.getExe config.programs.zen-browser.package;
+  mnm.definitions.browser = browser;
+  mnm.definitions.googlesearch = pkgs.writeShellScriptBin "quick-terminal" ''
+    cmd=$(tofi --prompt-text "Search: " --require-match=false < /dev/null) || exit 0
+    [ -n "$cmd" ] || exit 0
+    ${browser} "www.google.com/search?q=$cmd"
+  '';
 }
