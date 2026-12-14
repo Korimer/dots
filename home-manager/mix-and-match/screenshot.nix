@@ -24,14 +24,18 @@ in
     "d ${screenshotDir} 0700 - - m:7d"
   ];
 
+  # Shellcheck SC2016 says $() doesnt expand in single quotes.
+  # This is intended - slurp should run inside of still
   mnm.definitions.localscreenshot = mkShot "region" ''
-    region=$(still -c slurp)
-    grim -g "$region" "$file"
+    export file
+    # shellcheck disable=SC2016
+    still -c 'grim -g "$(slurp)" "$file"'
   '';
 
   mnm.definitions.globalscreenshot = mkShot "screen" ''
-    output=$(still -c "slurp -o -f '%o'")
-    grim -o "$output" "$file"
+    export file
+    # shellcheck disable=SC2016
+    still -c 'grim -o "$(slurp -o -f %o)" "$file"'
   '';
 
   mnm.definitions.fullscreenshot = mkShot "full" ''
