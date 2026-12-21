@@ -3,6 +3,13 @@
     GIT_CONFIG_GLOBAL = "$HOME/.config/git/config";
   };
 
+  programs.lazygit = {
+    enable = true;
+    enableZshIntegration = true;
+    enableFishIntegration = true;
+    enableNushellIntegration = true;
+  };
+
   programs.git = {
     enable = true;
     settings = {

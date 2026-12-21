@@ -20,6 +20,7 @@
     ];
 
     extraPackages = with pkgs; [
+      lazygit
       tree-sitter
       gcc
       python3Packages.jupytext
