@@ -19,8 +19,10 @@
       jupytext
     ];
 
-    extraPackages = with pkgs.python3Packages; [
-      jupytext
+    extraPackages = with pkgs; [
+      tree-sitter
+      gcc
+      python3Packages.jupytext
     ];
   };
 
