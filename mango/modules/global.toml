@@ -1,0 +1,79 @@
+[global]
+
+### FUNCTIONAL ###
+
+numlock_on                 = false
+xkb_rules_layout           = "us"
+
+disable_middle_paste       = true # button that does nothing...
+trackpad_natural_scrolling = true
+
+#multimonitor
+scratchpad_cross_monitor   = true
+
+# Good combo for trivial window swaps 
+tag_gather                 = true
+tag_carousel               = true
+
+enable_border_resize       = false # disables left-clicking to resize
+
+# I'd love to set these to true (to auto-fullscreen)
+# But it results in really annoying resizing artifacts on some apps
+no_border_when_single      = false
+smart_gaps                 = false
+
+# Makes workspace swapping vertical instead of horizontal
+tag_animation_direction = 0
+
+scroller_default_proportion=0.5
+scroller_ignore_proportion_single=0
+
+circle_layout              = ["tile", "scroller"]
+
+### THEMING ###
+
+# dim unfocused
+focused_opacity            = 1.0
+unfocused_opacity          = 0.85
+dim_enable                 = true
+dim_focused_color          = 0x00000000
+dim_unfocused_color        = 0x0000004d   # RRGGBBAA, default is 0x00000055
+
+# borders
+border_px                  = 3
+border_color               = 0x444444ff
+focus_color                = 0x7aa2f7ff
+urgent_color               = 0xf7768eff
+scratchpad_color           = 0xbb9af7ff
+global_color               = 0xe0af68ff
+maximized_screen_color     = 0x9ece6aff
+overlay_color              = 0x7dcfffff
+border_radius              = 8
+no_radius_when_single      = true
+
+gap_inner_horizontal       = 6
+gap_inner_vertical         = 6
+gap_outer_horizontal       = 10
+gap_outer_vertical         = 10
+
+blur                       = true
+blur_layer                 = true
+blur_optimized             = true
+blur_params_num_passes     = 2
+blur_params_radius         = 5
+
+shadows                    = true
+layer_shadows              = false
+shadow_only_floating       = true
+shadows_size               = 10
+shadows_blur               = 15
+shadows_color              = 0x00000099
+
+animations                 = true
+animation_type_open        = "zoom"
+animation_type_close       = "zoom"
+animation_fade_in          = true
+animation_fade_out         = true
+animation_duration_open    = 300
+animation_duration_close   = 300
+
