@@ -20,6 +20,7 @@
     ];
 
     extraPackages = with pkgs; [
+      xxd
       lazygit
       tree-sitter
       gcc
